@@ -11,8 +11,8 @@ android {
         applicationId = "dk.kartoffel.elpris"
         minSdk = 30
         targetSdk = 34
-        versionCode = 7
-        versionName = "1.6"
+        versionCode = 8
+        versionName = "1.7"
     }
 
     // Egen nøgle (kartoffel.keystore), hvis den findes, så nye versioner kan installeres oven i den gamle.

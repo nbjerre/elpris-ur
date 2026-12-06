@@ -25,6 +25,7 @@ class PrisArbejder(c: Context, p: WorkerParameters) : CoroutineWorker(c, p) {
         private val net = Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
 
         fun planlaeg(c: Context) {
+            TimeSkifter.planlaeg(c)
             WorkManager.getInstance(c).enqueueUniquePeriodicWork("elpris", ExistingPeriodicWorkPolicy.KEEP,
                 PeriodicWorkRequestBuilder<PrisArbejder>(6, TimeUnit.HOURS).setConstraints(net)
                     .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 15, TimeUnit.MINUTES).build())
